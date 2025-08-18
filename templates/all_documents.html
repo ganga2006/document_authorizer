@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <a href="{{ url_for('dashboard_admin') if current_user.role == 'admin' else url_for('dashboard_member') }}">Home</a>
+    <a href="{{ url_for('all_documents') }}">Documents</a>
+</div>
+
+<div class="main">
+    <h1>All Documents</h1>
+    <p>Welcome, {{ current_user.name }} | <a href="{{ url_for('logout') }}">Logout</a></p>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Uploader</th>
+            <th>Status</th>
+            <th>File</th>
+            <th>Action</th>
+        </tr>
+        {% for doc in documents %}
+        <tr>
+            <td>{{ doc['title'] }}</td>
+            <td>{{ doc['description'] }}</td>
+            <td>{{ doc['uploader'] }}</td>
+            <td>
+                {% if doc['status'] == 'Pending' %}
+                    <span class="badge badge-pending">Pending</span>
+                {% elif doc['status'] == 'Authorized' %}
+                    <span class="badge badge-authorized">Authorized</span>
+                {% else %}
+                    <span class="badge badge-rejected">Rejected</span>
+                {% endif %}
+            </td>
+            <td><a href="{{ url_for('download_file', filename=doc['file_path']) }}" target="_blank">View</a></td>
+            <td>
+                {% if doc['status'] == 'Authorized' %}
+                     <a href="{{ url_for('download_file', filename=doc['file_path']) }}" target="_blank" class="action-btn">Print</a>
+                {% else %}
+                       -
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+
+
+</body>
+</html>
