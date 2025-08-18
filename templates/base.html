@@ -15,13 +15,13 @@
 
   <!-- ✅ Register Service Worker -->
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register("{{ url_for('static', filename='service-worker.js') }}")
-      .then(() => console.log("Service Worker Registered"))
-      .catch(err => console.error("SW registration failed:", err));
-    }
-  </script>
-
+  if ('serviceWorker' in navigator) {
+    // Correctly register the Service Worker from the root
+    navigator.serviceWorker.register("/service-worker.js")
+    .then(() => console.log("Service Worker Registered"))
+    .catch(err => console.error("SW registration failed:", err));
+  }
+</script>
   <!-- ✅ Your CSS -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
@@ -35,3 +35,4 @@
   </div>
 </body>
 </html>
+
